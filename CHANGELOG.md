@@ -4,6 +4,10 @@ Notable changes per release. Versions follow [Semantic Versioning](https://semve
 
 ## [Unreleased]
 
+## [0.1.0-preview.1] - 2026-11-28
+
+First preview.
+
 ### Added
 
 - `[TierFenced]`, `[Gate]`, `[Public]` and `[DelayAnchor]` attributes.
@@ -28,3 +32,6 @@ Notable changes per release. Versions follow [Semantic Versioning](https://semve
   - `UseTierFenceJson`, which makes the Cosmos client use the policy's JSON settings and store dates as fixed-width UTC.
   - `ReadPageAsync` and `CosmosPage<T>` for cursor paging.
 - Sample: an Azure Functions app with Cosmos DB (`samples/WeatherStations.Functions`), with tests that run on the Cosmos DB emulator.
+
+[Unreleased]: https://github.com/gelinard/TierFence/compare/v0.1.0-preview.1...HEAD
+[0.1.0-preview.1]: https://github.com/gelinard/TierFence/releases/tag/v0.1.0-preview.1

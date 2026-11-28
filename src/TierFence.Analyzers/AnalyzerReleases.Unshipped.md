@@ -1,5 +1,1 @@
-### New Rules
-
-Rule ID | Category | Severity | Notes
---------|----------|----------|-------
-TF0001 | Security | Error | Property of a [TierFenced] type doesn't say who can see it
+; Rules added since the last release. Move them to AnalyzerReleases.Shipped.md when releasing.
