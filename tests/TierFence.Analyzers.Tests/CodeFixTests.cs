@@ -20,7 +20,7 @@ public class CodeFixTests
             }
             """);
 
-        fixedCode.ShouldBe("""
+        fixedCode.ShouldBeCode("""
             using TierFence;
 
             [TierFenced]
@@ -50,7 +50,7 @@ public class CodeFixTests
             }
             """);
 
-        fixedCode.ShouldBe("""
+        fixedCode.ShouldBeCode("""
             using System.Text.Json.Serialization;
             using TierFence;
 
@@ -74,7 +74,7 @@ public class CodeFixTests
             public record StationSummary([property: Public] string StationId, double? PeakGust);
             """);
 
-        fixedCode.ShouldBe("""
+        fixedCode.ShouldBeCode("""
             using TierFence;
 
             [TierFenced]
@@ -93,7 +93,7 @@ public class CodeFixTests
             }
             """);
 
-        fixedCode.ShouldBe("""
+        fixedCode.ShouldBeCode("""
             [TierFence.TierFenced]
             public class StationReading
             {
@@ -177,7 +177,7 @@ public class CodeFixTests
             public record StationSummary(string StationId);
             """);
 
-        fixedCode.ShouldBe("""
+        fixedCode.ShouldBeCode("""
             using TierFence;
 
             [TierFenced]
