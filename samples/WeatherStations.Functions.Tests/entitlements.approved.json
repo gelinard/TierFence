@@ -1,0 +1,124 @@
+{
+  "catalogVersion": 1,
+  "features": [
+    {
+      "name": "humidity",
+      "from": "free"
+    },
+    {
+      "name": "wind",
+      "from": "standard"
+    },
+    {
+      "name": "raw-sensor",
+      "from": "premium"
+    }
+  ],
+  "tiers": [
+    {
+      "name": "guest",
+      "rank": 0,
+      "delay": "PT1H",
+      "features": [],
+      "types": {
+        "WeatherStations.StationReading": {
+          "public": [
+            "$.conditions",
+            "$.id",
+            "$.observedAt",
+            "$.stationId",
+            "$.temperatureC"
+          ]
+        }
+      }
+    },
+    {
+      "name": "free",
+      "rank": 1,
+      "delay": "PT1H",
+      "features": [
+        "humidity"
+      ],
+      "types": {
+        "WeatherStations.StationReading": {
+          "public": [
+            "$.conditions",
+            "$.id",
+            "$.observedAt",
+            "$.stationId",
+            "$.temperatureC"
+          ],
+          "humidity": [
+            "$.humidity"
+          ]
+        }
+      }
+    },
+    {
+      "name": "standard",
+      "rank": 2,
+      "delay": null,
+      "features": [
+        "humidity",
+        "wind"
+      ],
+      "types": {
+        "WeatherStations.StationReading": {
+          "public": [
+            "$.conditions",
+            "$.id",
+            "$.observedAt",
+            "$.stationId",
+            "$.temperatureC"
+          ],
+          "humidity": [
+            "$.humidity"
+          ],
+          "wind": [
+            "$.windDirection",
+            "$.windGust",
+            "$.windSpeed"
+          ]
+        }
+      }
+    },
+    {
+      "name": "premium",
+      "rank": 3,
+      "delay": null,
+      "features": [
+        "humidity",
+        "wind",
+        "raw-sensor"
+      ],
+      "types": {
+        "WeatherStations.StationReading": {
+          "public": [
+            "$.conditions",
+            "$.id",
+            "$.observedAt",
+            "$.stationId",
+            "$.temperatureC"
+          ],
+          "humidity": [
+            "$.humidity"
+          ],
+          "wind": [
+            "$.windDirection",
+            "$.windGust",
+            "$.windSpeed"
+          ],
+          "raw-sensor": [
+            "$.sensors",
+            "$.sensors.batteryVolts",
+            "$.sensors.signalDbm",
+            "$.sensors.temperatureSamplesC"
+          ]
+        }
+      }
+    }
+  ],
+  "delayAnchors": {
+    "WeatherStations.StationReading": "$.observedAt"
+  }
+}

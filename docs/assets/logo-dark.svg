@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="96" viewBox="0 0 380 96" role="img" aria-labelledby="title">
+  <title id="title">TierFence</title>
+  <!-- Mark: a fence whose pickets step up, one per tier. The empty one is a tier that doesn't get the field. -->
+  <defs>
+    <mask id="rails">
+      <rect width="96" height="96" fill="#fff"/>
+      <path d="M27 42.5 L35.5 34 L44 42.5 V81 Q44 84 41 84 H30 Q27 84 27 81 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g>
+    <g mask="url(#rails)">
+      <rect x="1" y="54" width="92" height="7" rx="3.5" fill="#484f58"/>
+      <rect x="1" y="71" width="92" height="7" rx="3.5" fill="#484f58"/>
+    </g>
+    <path d="M4 54.5 L12.5 46 L21 54.5 V81 Q21 84 18 84 H7 Q4 84 4 81 Z" fill="#3f3478"/>
+    <path d="M28.5 43.1 L35.5 36.1 L42.5 43.1 V81 Q42.5 82.5 41 82.5 H30 Q28.5 82.5 28.5 81 Z" fill="none" stroke="#6e7681" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M50 30.5 L58.5 22 L67 30.5 V81 Q67 84 64 84 H53 Q50 84 50 81 Z" fill="#7558e0"/>
+    <path d="M73 18.5 L81.5 10 L90 18.5 V81 Q90 84 87 84 H76 Q73 84 73 81 Z" fill="#8B6CF6"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="110" y="56" fill="#e6edf3" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="-0.5">TierFence</text>
+  <text x="112" y="82" fill="#8b949e" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="3.2">FIELD ACCESS PER TIER</text>
+</svg>

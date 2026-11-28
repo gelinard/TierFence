@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>ASP.NET Core and Azure Functions integration for TierFence: per-request tiers, fenced results, delay checks and a guard against unfenced serialization.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pass TierFence's analyzer on: by default NuGet keeps a dependency's analyzers from flowing. -->
+    <ProjectReference Include="..\TierFence\TierFence.csproj" PrivateAssets="none" />
+  </ItemGroup>
+
+</Project>

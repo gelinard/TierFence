@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/WeatherStations.Functions.Tests/WeatherStations.Functions.Tests.csproj" />
+    <Project Path="samples/WeatherStations.Functions/WeatherStations.Functions.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/TierFence.Analyzers.CodeFixes/TierFence.Analyzers.CodeFixes.csproj" />
+    <Project Path="src/TierFence.Analyzers/TierFence.Analyzers.csproj" />
+    <Project Path="src/TierFence.AspNetCore/TierFence.AspNetCore.csproj" />
+    <Project Path="src/TierFence.Cosmos/TierFence.Cosmos.csproj" />
+    <Project Path="src/TierFence/TierFence.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TierFence.Analyzers.Tests/TierFence.Analyzers.Tests.csproj" />
+    <Project Path="tests/TierFence.AspNetCore.Tests/TierFence.AspNetCore.Tests.csproj" />
+    <Project Path="tests/TierFence.Cosmos.Tests/TierFence.Cosmos.Tests.csproj" />
+    <Project Path="tests/TierFence.Tests/TierFence.Tests.csproj" />
+  </Folder>
+</Solution>

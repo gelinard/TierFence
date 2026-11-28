@@ -1,0 +1,89 @@
+# Start the sample first (see README.md), then send these top to bottom from
+# Visual Studio or VS Code (REST Client extension).
+#
+# Callers sign in with "Authorization: Demo <user>". It checks nothing and only works in
+# Development. Demo users "free", "standard" and "premium" have that plan; anyone else is
+# signed in without a subscription. No header means anonymous.
+
+@api = http://localhost:7071/api
+@station = st-042
+
+### 1. A station sends a reading taken two hours ago.
+# Function keys protect writes in Azure; they aren't checked locally. Sending it again gives 409.
+# @name earlier
+POST {{api}}/stations/{{station}}/readings
+Content-Type: application/json
+
+{
+  "id": "r-earlier",
+  "observedAt": "{{$datetime iso8601 -2 h}}",
+  "conditions": "light rain",
+  "temperatureC": 9.8,
+  "humidity": 91,
+  "windSpeed": 7.4,
+  "windGust": 12.9,
+  "windDirection": 250,
+  "sensors": { "batteryVolts": 3.71, "signalDbm": -67, "temperatureSamplesC": [9.7, 9.8, 9.9] }
+}
+
+### 2. And one taken just now.
+POST {{api}}/stations/{{station}}/readings
+Content-Type: application/json
+
+{
+  "id": "r-now",
+  "observedAt": "{{$datetime iso8601}}",
+  "conditions": "overcast",
+  "temperatureC": 11.2,
+  "humidity": 84,
+  "windSpeed": 5.1,
+  "windGust": 8.3,
+  "windDirection": 240,
+  "sensors": { "batteryVolts": 3.69, "signalDbm": -70, "temperatureSamplesC": [11.1, 11.2] }
+}
+
+### 3. Anonymous callers are guests: public fields only, and new readings an hour late,
+# so only r-earlier. The TierFence-Withheld header lists what an upgrade adds.
+GET {{api}}/stations/{{station}}/readings
+
+### 4. free: adds humidity, still an hour late.
+GET {{api}}/stations/{{station}}/readings
+Authorization: Demo free
+
+### 5. standard: no delay, adds wind.
+GET {{api}}/stations/{{station}}/readings
+Authorization: Demo standard
+
+### 6. premium: adds the raw sensor data.
+GET {{api}}/stations/{{station}}/readings
+Authorization: Demo premium
+
+### 7. Signed in without a subscription: treated as a guest, and the app logs a warning.
+GET {{api}}/stations/{{station}}/readings
+Authorization: Demo nobody
+
+### 8. The new reading by id is 404 for guests and free until it's an hour old...
+GET {{api}}/stations/{{station}}/readings/r-now
+
+### 9. ...and there for standard.
+GET {{api}}/stations/{{station}}/readings/r-now
+Authorization: Demo standard
+
+### 10. Correct the older reading with the ETag from step 1. Sending it twice gives 412,
+# because the first send changed the ETag. Without If-Match you get 428.
+PUT {{api}}/stations/{{station}}/readings/r-earlier
+Content-Type: application/json
+If-Match: {{earlier.response.headers.ETag}}
+
+{
+  "observedAt": "{{$datetime iso8601 -2 h}}",
+  "conditions": "rain",
+  "temperatureC": 9.6,
+  "humidity": 93
+}
+
+### 11. Pages: limit sets the page size (at most 100); pass nextCursor back as cursor.
+# The local emulator ignores the page size for sorted queries and returns everything at once.
+# Azure Cosmos DB doesn't.
+GET {{api}}/stations/{{station}}/readings?limit=1
+Authorization: Demo premium

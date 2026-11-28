@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Description>Azure Cosmos DB support for TierFence: queries that load only the fields a tier can see and only items released to it, and cursor paging.</Description>
+    <PackageTags>$(PackageTags);cosmosdb</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Pass TierFence's analyzer on: by default NuGet keeps a dependency's analyzers from flowing. -->
+    <ProjectReference Include="..\TierFence\TierFence.csproj" PrivateAssets="none" />
+  </ItemGroup>
+
+  <!-- The Cosmos SDK needs Newtonsoft.Json at runtime but leaves the reference to the app; this package adds it. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Azure.Cosmos" />
+    <PackageReference Include="Newtonsoft.Json" />
+  </ItemGroup>
+
+</Project>

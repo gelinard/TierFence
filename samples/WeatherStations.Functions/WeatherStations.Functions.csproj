@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AzureFunctionsVersion>v4</AzureFunctionsVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>WeatherStations</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Sdk" />
+  </ItemGroup>
+
+  <!-- In your own app, reference the TierFence.AspNetCore and TierFence.Cosmos packages instead.
+       They bring the TF0001 analyzer along; project references need it listed. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TierFence.AspNetCore\TierFence.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\TierFence.Cosmos\TierFence.Cosmos.csproj" />
+    <ProjectReference Include="..\..\src\TierFence.Analyzers\TierFence.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\src\TierFence.Analyzers.CodeFixes\TierFence.Analyzers.CodeFixes.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

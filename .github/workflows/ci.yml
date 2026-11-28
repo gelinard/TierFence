@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The Cosmos DB emulator is a Linux container, so it runs on the Linux runner only.
+          - os: ubuntu-latest
+            emulator: require
+          - os: windows-latest
+            emulator: skip
+    runs-on: ${{ matrix.os }}
+    env:
+      TIERFENCE_EMULATOR: ${{ matrix.emulator }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - run: dotnet restore
+      - run: dotnet build --configuration Release --no-restore
+      - run: dotnet test --configuration Release --no-build
+
+      - name: Upload changed snapshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: received-snapshots-${{ matrix.os }}
+          path: '**/*.received.json'
+          if-no-files-found: ignore
+
+      - name: Pack
+        if: matrix.os == 'ubuntu-latest'
+        run: dotnet pack --configuration Release --no-build --output artifacts/packages
+
+      - uses: actions/upload-artifact@v7
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: packages
+          path: artifacts/packages

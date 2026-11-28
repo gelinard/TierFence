@@ -1,0 +1,227 @@
+{
+  "catalogVersion": 1,
+  "features": [
+    {
+      "name": "humidity",
+      "from": "free"
+    },
+    {
+      "name": "wind",
+      "from": "standard"
+    },
+    {
+      "name": "raw-sensor",
+      "from": "premium"
+    }
+  ],
+  "tiers": [
+    {
+      "name": "guest",
+      "rank": 0,
+      "delay": "PT1H",
+      "features": [],
+      "types": {
+        "TierFence.Tests.Models.StationDay": {
+          "public": [
+            "$.day",
+            "$.readings",
+            "$.readings[*].conditions",
+            "$.readings[*].observedAt",
+            "$.readings[*].stationId",
+            "$.readings[*].temperatureC",
+            "$.stationId"
+          ]
+        },
+        "TierFence.Tests.Models.StationReading": {
+          "public": [
+            "$.conditions",
+            "$.observedAt",
+            "$.stationId",
+            "$.temperatureC"
+          ]
+        },
+        "TierFence.Tests.Models.StationSummary": {
+          "public": [
+            "$.readingCount",
+            "$.stationId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "free",
+      "rank": 1,
+      "delay": "PT1H",
+      "features": [
+        "humidity"
+      ],
+      "types": {
+        "TierFence.Tests.Models.StationDay": {
+          "public": [
+            "$.day",
+            "$.readings",
+            "$.readings[*].conditions",
+            "$.readings[*].observedAt",
+            "$.readings[*].stationId",
+            "$.readings[*].temperatureC",
+            "$.stationId"
+          ],
+          "humidity": [
+            "$.readings[*].humidity"
+          ]
+        },
+        "TierFence.Tests.Models.StationReading": {
+          "public": [
+            "$.conditions",
+            "$.observedAt",
+            "$.stationId",
+            "$.temperatureC"
+          ],
+          "humidity": [
+            "$.humidity"
+          ]
+        },
+        "TierFence.Tests.Models.StationSummary": {
+          "public": [
+            "$.readingCount",
+            "$.stationId"
+          ]
+        }
+      }
+    },
+    {
+      "name": "standard",
+      "rank": 2,
+      "delay": null,
+      "features": [
+        "humidity",
+        "wind"
+      ],
+      "types": {
+        "TierFence.Tests.Models.StationDay": {
+          "public": [
+            "$.day",
+            "$.readings",
+            "$.readings[*].conditions",
+            "$.readings[*].observedAt",
+            "$.readings[*].stationId",
+            "$.readings[*].temperatureC",
+            "$.stationId"
+          ],
+          "humidity": [
+            "$.readings[*].humidity"
+          ],
+          "wind": [
+            "$.readings[*].gustWarning",
+            "$.readings[*].windDirection",
+            "$.readings[*].windGust",
+            "$.readings[*].windSpeed"
+          ]
+        },
+        "TierFence.Tests.Models.StationReading": {
+          "public": [
+            "$.conditions",
+            "$.observedAt",
+            "$.stationId",
+            "$.temperatureC"
+          ],
+          "humidity": [
+            "$.humidity"
+          ],
+          "wind": [
+            "$.gustWarning",
+            "$.windDirection",
+            "$.windGust",
+            "$.windSpeed"
+          ]
+        },
+        "TierFence.Tests.Models.StationSummary": {
+          "public": [
+            "$.readingCount",
+            "$.stationId"
+          ],
+          "wind": [
+            "$.peakGust"
+          ]
+        }
+      }
+    },
+    {
+      "name": "premium",
+      "rank": 3,
+      "delay": null,
+      "features": [
+        "humidity",
+        "wind",
+        "raw-sensor"
+      ],
+      "types": {
+        "TierFence.Tests.Models.StationDay": {
+          "public": [
+            "$.day",
+            "$.readings",
+            "$.readings[*].conditions",
+            "$.readings[*].observedAt",
+            "$.readings[*].stationId",
+            "$.readings[*].temperatureC",
+            "$.stationId"
+          ],
+          "humidity": [
+            "$.readings[*].humidity"
+          ],
+          "wind": [
+            "$.readings[*].gustWarning",
+            "$.readings[*].windDirection",
+            "$.readings[*].windGust",
+            "$.readings[*].windSpeed"
+          ],
+          "raw-sensor": [
+            "$.readings[*].sensors",
+            "$.readings[*].sensors.batteryVolts",
+            "$.readings[*].sensors.channels",
+            "$.readings[*].sensors.channels[*].channel",
+            "$.readings[*].sensors.channels[*].raw",
+            "$.readings[*].sensors.firmware"
+          ]
+        },
+        "TierFence.Tests.Models.StationReading": {
+          "public": [
+            "$.conditions",
+            "$.observedAt",
+            "$.stationId",
+            "$.temperatureC"
+          ],
+          "humidity": [
+            "$.humidity"
+          ],
+          "wind": [
+            "$.gustWarning",
+            "$.windDirection",
+            "$.windGust",
+            "$.windSpeed"
+          ],
+          "raw-sensor": [
+            "$.sensors",
+            "$.sensors.batteryVolts",
+            "$.sensors.channels",
+            "$.sensors.channels[*].channel",
+            "$.sensors.channels[*].raw",
+            "$.sensors.firmware"
+          ]
+        },
+        "TierFence.Tests.Models.StationSummary": {
+          "public": [
+            "$.readingCount",
+            "$.stationId"
+          ],
+          "wind": [
+            "$.peakGust"
+          ]
+        }
+      }
+    }
+  ],
+  "delayAnchors": {
+    "TierFence.Tests.Models.StationReading": "$.observedAt"
+  }
+}

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>WeatherStations.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WeatherStations.Functions\WeatherStations.Functions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\tests\TierFence.Tests\Support\JsonPaths.cs" Link="Support\JsonPaths.cs" />
+    <Compile Include="..\..\tests\TierFence.Cosmos.Tests\Support\CosmosEmulator.cs" Link="Support\CosmosEmulator.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="entitlements.approved.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.Testing" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="Testcontainers.CosmosDb" />
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Shouldly" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>
